@@ -262,17 +262,13 @@
     vertical-align: middle;
   }
   .status-val {
-    font-weight: 400;
-    color: #111827;
+    font-weight: 700;
+    color: #dc2626;
   }
-  .receipt-icon-btn {
-    background: transparent;
-    border: none;
-    padding: 2px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .receipt-cross {
+    font-size: 13px;
+    line-height: 1;
+    display: inline-block;
   }
   .error-box {
     margin-top: 12px;
@@ -285,7 +281,7 @@
     display: none;
   }
 
-  /* Full-width Footer with Blue Ornate Motif matching 2nd image */
+  /* Full-width Footer with Blue Ornate Motif */
   .footer-wrap {
     width: 100%;
     margin-top: 24px;
@@ -418,17 +414,8 @@
           <td id="resAppNo"></td>
           <td id="resNat"></td>
           <td id="resDocNo"></td>
-          <td id="resStatus" class="status-val">Approved</td>
-          <td>
-            <button type="button" class="receipt-icon-btn" title="Payment Receipt" aria-label="Payment Receipt">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 3H18V21L15 19L12 21L9 19L6 21V3Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
-                <line x1="9" y1="8" x2="15" y2="8" stroke="#92400e" stroke-width="1.6"/>
-                <line x1="9" y1="12" x2="15" y2="12" stroke="#92400e" stroke-width="1.6"/>
-                <line x1="9" y1="16" x2="13" y2="16" stroke="#15803d" stroke-width="1.8"/>
-              </svg>
-            </button>
-          </td>
+          <td id="resStatus" class="status-val">Canceled</td>
+          <td><span class="receipt-cross" title="No Payment Receipt">❌</span></td>
         </tr>
       </tbody>
     </table>
@@ -471,7 +458,7 @@
     { appNo: "100067885680", nat: "ETHIOPIA", docNo: "EQ1764520", captcha: "2095", status: "Canceled" },
     { appNo: "100067065690", nat: "ETHIOPIA", docNo: "EQ1629228", captcha: "1119", status: "Canceled" },
     { appNo: "100066877712", nat: "ETHIOPIA", docNo: "EP8126430", captcha: "8090", status: "Canceled" },
-    { appNo: "100066879021", nat: "ETHIOPIA", docNo: "E00503715", captcha: "5124", status: "Canceled" },
+    { appNo: "100066879021", nat: "ETHIOPIA", docNo: "E00503715", captcha: "5124", status: "Canceled" }
   ];
 
   const countries = [
