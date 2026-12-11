@@ -468,10 +468,10 @@
 
 <script>
   const records = [
-    { appNo: "100067885680", nat: "ETHIOPIA", docNo: "EQ1764520", captcha: "2095", status: "Canceled" },
-    { appNo: "100067065690", nat: "ETHIOPIA", docNo: "EQ1629228", captcha: "1119", status: "Canceled" },
-    { appNo: "100066877712", nat: "ETHIOPIA", docNo: "EP8126430", captcha: "8090", status: "Canceled" },
-    { appNo: "100066879021", nat: "ETHIOPIA", docNo: "E00503715", captcha: "5124", status: "Canceled" },
+    { appNo: "100067885680", nat: "ETHIOPIA", docNo: "EQ1764520", captcha: "2095", status: "Approved" },
+    { appNo: "100067065690", nat: "ETHIOPIA", docNo: "EQ1629228", captcha: "1119", status: "Approvede" },
+    { appNo: "100066579280", nat: "ETHIOPIA", docNo: "E00865128", captcha: "7390", status: "Approved" },
+    { appNo: "100066456788", nat: "ETHIOPIA", docNo: "E00268452", captcha: "5194", status: "Approved" }
   ];
 
   const countries = [
@@ -518,7 +518,7 @@
       return (appInput && item.appNo === appInput) || (docInput && item.docNo === docInput);
     });
 
-    captchaBox.textContent = found ? found.captcha : "2155";
+    captchaBox.textContent = found ? found.captcha : "2255";
   }
 
   document.getElementById("visaAppNo").addEventListener("input", syncCaptchaPreview);
@@ -526,12 +526,12 @@
 
   window.addEventListener("pageshow", function() {
     document.getElementById("appTrackForm").reset();
-    document.getElementById("captchaDisplay").textContent = "2155";
+    document.getElementById("captchaDisplay").textContent = "2255";
   });
 
   document.getElementById("clearBtn").addEventListener("click", function() {
     document.getElementById("appTrackForm").reset();
-    document.getElementById("captchaDisplay").textContent = "2155";
+    document.getElementById("captchaDisplay").textContent = "2255";
     document.getElementById("resultTableWrap").style.display = "none";
     document.getElementById("errorMsg").style.display = "none";
     document.getElementById("searchingLabel").style.display = "none";
@@ -582,4 +582,4 @@
 </script>
 
 </body>
-           </html>
+             </html>
