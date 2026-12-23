@@ -316,6 +316,195 @@
     gap: 8px;
     align-items: center;
   }
+
+  /* Payment Receipt Modal */
+  .receipt-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 9999;
+    padding: 12px;
+    overflow-y: auto;
+  }
+  .receipt-modal-backdrop.open {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .receipt-modal-card {
+    width: 100%;
+    max-width: 740px;
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    margin: 12px auto;
+  }
+  .receipt-toolbar {
+    background: #1e293b;
+    color: #ffffff;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .receipt-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .receipt-btn {
+    border: none;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .receipt-btn-print {
+    background: #2563eb;
+    color: #fff;
+  }
+  .receipt-btn-close {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .receipt-sheet {
+    padding: 20px 22px 24px;
+    background: #ffffff;
+  }
+  .receipt-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1.5px solid #111827;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+  .receipt-title-en {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+  .receipt-sub-en {
+    font-size: 11px;
+    color: #374151;
+    margin-top: 2px;
+  }
+  .receipt-title-ar {
+    text-align: right;
+    direction: rtl;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .receipt-sub-ar {
+    text-align: right;
+    direction: rtl;
+    font-size: 11px;
+    color: #374151;
+    margin-top: 2px;
+  }
+  .receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 11px;
+  }
+  .receipt-table td {
+    border: 1px solid #9ca3af;
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+  .r-lbl-en {
+    width: 30%;
+    text-align: left;
+    font-weight: 600;
+    background: #f8fafc;
+  }
+  .r-val {
+    width: 40%;
+    text-align: center;
+    font-weight: 500;
+    background: #eef2f6;
+    line-height: 1.35;
+  }
+  .r-lbl-ar {
+    width: 30%;
+    text-align: right;
+    direction: rtl;
+    font-weight: 600;
+    background: #f8fafc;
+  }
+  .receipt-notes {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    font-size: 10.5px;
+    line-height: 1.45;
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .notes-en {
+    width: 50%;
+    color: #991b1b;
+  }
+  .notes-en strong {
+    color: #111827;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .notes-en ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .notes-ar {
+    width: 50%;
+    direction: rtl;
+    text-align: right;
+    color: #111827;
+  }
+  .notes-ar strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .notes-ar ul {
+    margin: 0;
+    padding-right: 16px;
+  }
+  .receipt-footer {
+    margin-top: 26px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #1f2937;
+    line-height: 1.4;
+  }
+  .receipt-footer-ar {
+    text-align: right;
+    direction: rtl;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #receiptModal, #receiptModal * { visibility: visible; }
+    #receiptModal {
+      position: static;
+      background: #fff;
+      padding: 0;
+    }
+    .receipt-toolbar { display: none; }
+    .receipt-modal-card {
+      box-shadow: none;
+      border: none;
+      margin: 0;
+      max-width: 100%;
+    }
+  }
 </style>
 </head>
 <body>
@@ -420,7 +609,7 @@
           <td id="resDocNo"></td>
           <td id="resStatus" class="status-val">Approved</td>
           <td>
-            <button type="button" class="receipt-icon-btn" title="Payment Receipt" aria-label="Payment Receipt">
+            <button type="button" id="openReceiptBtn" class="receipt-icon-btn" title="Payment Receipt" aria-label="Payment Receipt">
               <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M8 4H22L28 10V27C28 28.6569 26.6569 30 25 30H8C6.34315 30 5 28.6569 5 27V7C5 5.34315 6.34315 4 8 4Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
                 <path d="M22 4V10H28" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round"/>
@@ -433,6 +622,137 @@
         </tr>
       </tbody>
     </table>
+  </div>
+</div>
+
+<!-- Payment Receipt Modal -->
+<div id="receiptModal" class="receipt-modal-backdrop" role="dialog" aria-modal="true" aria-label="Payment Receipt">
+  <div class="receipt-modal-card">
+    <div class="receipt-toolbar">
+      <span>Payment Receipt Preview</span>
+      <div class="receipt-actions">
+        <button type="button" id="printReceiptBtn" class="receipt-btn receipt-btn-print">Print / PDF</button>
+        <button type="button" id="closeReceiptBtn" class="receipt-btn receipt-btn-close">Close</button>
+      </div>
+    </div>
+
+    <div class="receipt-sheet">
+      <div class="receipt-head-row">
+        <div>
+          <div class="receipt-title-en">PAYMENT RECEIPT</div>
+          <div class="receipt-sub-en">Payment receipt for visa application</div>
+        </div>
+        <div>
+          <div class="receipt-title-ar">إيصال الدفع</div>
+          <div class="receipt-sub-ar">إيصال الدفع لطلب التأشيرة</div>
+        </div>
+      </div>
+
+      <table class="receipt-table">
+        <tbody>
+          <tr>
+            <td class="r-lbl-en">Payment Reference Number</td>
+            <td id="rRefNo" class="r-val">107070873205</td>
+            <td class="r-lbl-ar">الرقم المرجعي لعملية الدفع</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Amount Paid</td>
+            <td id="rAmount" class="r-val">OMR 20</td>
+            <td class="r-lbl-ar">المبلغ المدفوع</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Date Paid</td>
+            <td id="rDatePaid" class="r-val">23-12-2026</td>
+            <td class="r-lbl-ar">تاريخ الدفع</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="receipt-table">
+        <tbody>
+          <tr>
+            <td class="r-lbl-en">Visa Type</td>
+            <td id="rVisaType" class="r-val">تأشيرة عمل 1A<br>1A Employment Visa<br>RESIDENT</td>
+            <td class="r-lbl-ar">نوع التأشيرة</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Application Number</td>
+            <td id="rAppNo" class="r-val">100067380900</td>
+            <td class="r-lbl-ar">رقم الطلب</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Sponsor Name</td>
+            <td id="rSponsor" class="r-val"></td>
+            <td class="r-lbl-ar">اسم صاحب العمل</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Arabic Sponsor Name</td>
+            <td id="rSponsorAr" class="r-val"></td>
+            <td class="r-lbl-ar">اسم صاحب العمل باللغة العربية</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Family Name</td>
+            <td id="rFamilyName" class="r-val">OLIKSA</td>
+            <td class="r-lbl-ar">اسم العائلة</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Given Name(s)</td>
+            <td id="rGivenName" class="r-val">ZELALEM DENDEA</td>
+            <td class="r-lbl-ar">الإسم</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Travel Document Number</td>
+            <td id="rDocNo" class="r-val">E00287466</td>
+            <td class="r-lbl-ar">رقم وثيقة السفر</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Nationality</td>
+            <td id="rNationality" class="r-val">ETHIOPIA<br>إثيوبيا</td>
+            <td class="r-lbl-ar">الجنسية</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Passport Expiry Date</td>
+            <td id="rExpiry" class="r-val">01-04-2036</td>
+            <td class="r-lbl-ar">تاريخ انتهاء جواز السفر</td>
+          </tr>
+          <tr>
+            <td class="r-lbl-en">Gender</td>
+            <td id="rGender" class="r-val">Male<br>ذكر</td>
+            <td class="r-lbl-ar">الجنس</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="receipt-notes">
+        <div class="notes-en">
+          <strong>IMPORTANT NOTES:</strong>
+          <ul>
+            <li>This notice only acknowledges the receipt of the visa fees. It is not a Visa approval.</li>
+            <li>YOU SHOULD NOT ARRIVE IN OMAN WITHOUT RECEIVING THE VISA APPROVAL NOTICE.</li>
+          </ul>
+        </div>
+        <div class="notes-ar">
+          <strong>ملاحظات مهمة:</strong>
+          <ul>
+            <li>هذا الإشعار فقط لتأكيد استلام رسوم التأشيرة.</li>
+            <li>يجب عدم السفر الى سلطنة عمان قبل استلام إشعار بالموافقة على منح التأشيرة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="receipt-footer">
+        <div>
+          Royal Oman Police<br>
+          Directorate General of Passports &amp; Civil Status<br>
+          Oman eVisa
+        </div>
+        <div class="receipt-footer-ar">
+          شرطة عمان السلطانية<br>
+          الإدارة العامة للجوازات والأحوال المدنية<br>
+          التأشيرة الإلكترونية
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -469,7 +789,26 @@
 
 <script>
   const records = [
-    { appNo: "100067380900", nat: "ETHIOPIA", docNo: "E00287466", captcha: "9095", status: "Approved" },
+    {
+      appNo: "100067380900",
+      nat: "ETHIOPIA",
+      docNo: "E00287466",
+      captcha: "9095",
+      status: "Approved",
+      receipt: {
+        refNo: "107070873205",
+        amount: "OMR 20",
+        datePaid: "23-12-2026",
+        visaTypeHtml: "تأشيرة عمل 1A<br>1A Employment Visa<br>RESIDENT",
+        sponsor: "",
+        sponsorAr: "",
+        familyName: "OLIKSA",
+        givenName: "ZELALEM DENDEA",
+        natHtml: "ETHIOPIA<br>إثيوبيا",
+        expiryDate: "01-04-2036",
+        genderHtml: "Male<br>ذكر"
+      }
+    },
     { appNo: "067380326", nat: "ETHIOPIA", docNo: "EQ165346", captcha: "7026", status: "Canceled" },
     { appNo: "067380", nat: "ETHIOPIA", docNo: "E00021788", captcha: "6690", status: "Canceled" },
     { appNo: "0675792809", nat: "ETHIOPIA", docNo: "Q141576", captcha: "5044", status: "Canceled" }
@@ -510,6 +849,8 @@
     natSelect.appendChild(opt);
   });
 
+  let activeMatchedRecord = null;
+
   function syncCaptchaPreview() {
     const appInput = document.getElementById("visaAppNo").value.trim();
     const docInput = document.getElementById("travelDocNo").value.trim().toUpperCase();
@@ -531,11 +872,49 @@
   });
 
   document.getElementById("clearBtn").addEventListener("click", function() {
+    activeMatchedRecord = null;
     document.getElementById("appTrackForm").reset();
     document.getElementById("captchaDisplay").textContent = "2255";
     document.getElementById("resultTableWrap").style.display = "none";
     document.getElementById("errorMsg").style.display = "none";
     document.getElementById("searchingLabel").style.display = "none";
+  });
+
+  function openReceiptForRecord(rec) {
+    const r = rec && rec.receipt ? rec.receipt : {};
+    document.getElementById("rRefNo").textContent = r.refNo || "107070873205";
+    document.getElementById("rAmount").textContent = r.amount || "OMR 20";
+    document.getElementById("rDatePaid").textContent = r.datePaid || "23-12-2026";
+    document.getElementById("rVisaType").innerHTML = r.visaTypeHtml || "تأشيرة عمل 1A<br>1A Employment Visa<br>RESIDENT";
+    document.getElementById("rAppNo").textContent = rec ? rec.appNo : "100067380900";
+    document.getElementById("rSponsor").textContent = r.sponsor || "";
+    document.getElementById("rSponsorAr").textContent = r.sponsorAr || "";
+    document.getElementById("rFamilyName").textContent = r.familyName || "";
+    document.getElementById("rGivenName").textContent = r.givenName || "";
+    document.getElementById("rDocNo").textContent = rec ? rec.docNo : "";
+    document.getElementById("rNationality").innerHTML = r.natHtml || (rec ? rec.nat : "");
+    document.getElementById("rExpiry").textContent = r.expiryDate || "";
+    document.getElementById("rGender").innerHTML = r.genderHtml || "";
+
+    document.getElementById("receiptModal").classList.add("open");
+  }
+
+  document.getElementById("openReceiptBtn").addEventListener("click", function() {
+    openReceiptForRecord(activeMatchedRecord || records[0]);
+  });
+
+  document.getElementById("closeReceiptBtn").addEventListener("click", function() {
+    document.getElementById("receiptModal").classList.remove("open");
+  });
+
+  document.getElementById("receiptModal").addEventListener("click", function(e) {
+    if (e.target.id === "receiptModal") {
+      document.getElementById("receiptModal").classList.remove("open");
+    }
+  });
+
+  document.getElementById("printReceiptBtn").addEventListener("click", function() {
+    window.print();
   });
 
   document.getElementById("appTrackForm").addEventListener("submit", function(event) {
@@ -551,6 +930,7 @@
     const searchingLabel = document.getElementById("searchingLabel");
     const searchBtn = document.getElementById("searchBtn");
 
+    activeMatchedRecord = null;
     resultWrap.style.display = "none";
     errorBox.style.display = "none";
     searchingLabel.style.display = "inline";
@@ -570,6 +950,7 @@
       });
 
       if (matchedRecord) {
+        activeMatchedRecord = matchedRecord;
         document.getElementById("resAppNo").textContent = matchedRecord.appNo;
         document.getElementById("resNat").textContent = matchedRecord.nat;
         document.getElementById("resDocNo").textContent = matchedRecord.docNo;
